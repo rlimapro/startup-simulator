@@ -22,35 +22,35 @@ const StartupSimulator = () => {
   const events = {
     trimester1: {
       title: "T1 - Boom de Investimentos",
-      description: "O mercado de tech está aquecido. VCs estão investindo pesado, mas a concorrência cresceu 40%!",
+      description: "O mercado de tecnologia educacional está aquecido. Investidores estão injetando capital em startups do setor, mas a concorrência também cresceu 40%!",
       options: {
-        A: { label: "Buscar investimento agressivo", points: 15, budget: 60, reputation: -10, market: 0, team: 0 },
-        B: { label: "Crescimento orgânico", points: 30, budget: -30, reputation: 5, market: 20, team: 0 },
-        C: { label: "Investir em tecnologia defensiva", points: 20, budget: -40, reputation: 30, market: 0, team: 0 },
-        D: { label: "Formar parceria estratégica", points: 25, budget: -20, reputation: 15, market: 10, team: 0 },
-        E: { label: "Não fazer nada", points: -40, budget: 0, reputation: -15, market: -10, team: 0 }
+        A: { label: "Buscar investimento agressivo", points: 15, orçamento: 60, reputation: -10, market: 0, team: 0 },
+        B: { label: "Crescimento orgânico", points: 30, orçamento: -30, reputation: 5, market: 20, team: 0 },
+        C: { label: "Investir em tecnologia defensiva", points: 20, orçamento: -40, reputation: 30, market: 0, team: 0 },
+        D: { label: "Formar parceria estratégica", points: 25, orçamento: -20, reputation: 15, market: 10, team: 0 },
+        E: { label: "Não fazer nada", points: -40, orçamento: 0, reputation: -15, market: -10, team: 0 }
       }
     },
     trimester2: {
       title: "T2 - Crise de Talentos",
-      description: "Empresas grandes estão roubando talentos com salários 50% maiores. Produtividade caiu 20%.",
+      description: "Grandes empresas de tecnologia estão recrutando profissionais com salários 50% maiores. Sua equipe está desmotivada e a produtividade caiu 20%.",
       options: {
-        A: { label: "Aumentar salários da equipe", points: 10, budget: -50, reputation: 10, market: 0, team: 0 },
-        B: { label: "Oferecer equity e flexibilidade", points: 30, budget: -20, reputation: 15, market: 0, team: 0 },
-        C: { label: "Recrutar estagiários", points: 15, budget: -10, reputation: 0, market: 0, team: -20 },
-        D: { label: "Automatizar processos", points: 20, budget: -40, reputation: 0, market: 0, team: 10 },
-        E: { label: "Ignorar o problema", points: -40, budget: 0, reputation: -20, market: 0, team: -30 }
+        A: { label: "Aumentar salários da equipe", points: 10, orçamento: -50, reputation: 10, market: 0, team: 0 },
+        B: { label: "Oferecer equity e flexibilidade", points: 30, orçamento: -20, reputation: 15, market: 0, team: 0 },
+        C: { label: "Recrutar estagiários", points: 15, orçamento: -10, reputation: 0, market: 0, team: -20 },
+        D: { label: "Automatizar processos", points: 20, orçamento: -40, reputation: 0, market: 0, team: 10 },
+        E: { label: "Ignorar o problema", points: -40, orçamento: 0, reputation: -20, market: 0, team: -30 }
       }
     },
     trimester3: {
       title: "T3 - Disrupção do Mercado",
-      description: "Um concorrente lançou tecnologia inovadora. Cliente exigem modernização imediata!",
+      description: "Um concorrente lançou uma tecnologia inovadora baseada em IA. Clientes estão exigindo modernização imediata da plataforma!",
       options: {
-        A: { label: "Pivô completo do produto", points: 25, budget: -60, reputation: 20, market: 25, team: -15 },
-        B: { label: "Melhorias incrementais rápidas", points: 30, budget: -35, reputation: 10, market: 15, team: 0 },
-        C: { label: "Focar em nicho específico", points: 20, budget: -25, reputation: 15, market: -5, team: 0 },
-        D: { label: "Campanha de marketing agressiva", points: 10, budget: -45, reputation: -5, market: 20, team: 0 },
-        E: { label: "Manter curso atual", points: -30, budget: 0, reputation: -25, market: -20, team: 0 }
+        A: { label: "Pivô completo do produto", points: 25, orçamento: -60, reputation: 20, market: 25, team: -15 },
+        B: { label: "Melhorias incrementais rápidas", points: 30, orçamento: -35, reputation: 10, market: 15, team: 0 },
+        C: { label: "Focar em nicho específico", points: 20, orçamento: -25, reputation: 15, market: -5, team: 0 },
+        D: { label: "Campanha de marketing agressiva", points: 10, orçamento: -45, reputation: -5, market: 20, team: 0 },
+        E: { label: "Manter curso atual", points: -30, orçamento: 0, reputation: -25, market: -20, team: 0 }
       }
     }
   };
@@ -62,7 +62,7 @@ const StartupSimulator = () => {
     const t3Choice = trimester3Choices[teamId];
 
     let totalPoints = 0;
-    let budget = 100;
+    let orçamento = 100;
     let reputation = 50;
     let marketShare = 20;
     let teamCapacity = 50;
@@ -70,7 +70,7 @@ const StartupSimulator = () => {
     if (t1Choice) {
       const option = events.trimester1.options[t1Choice];
       totalPoints += option.points;
-      budget += option.budget;
+      orçamento += option.orçamento;
       reputation += option.reputation;
       marketShare += option.market;
       teamCapacity += option.team;
@@ -79,7 +79,7 @@ const StartupSimulator = () => {
     if (t2Choice) {
       const option = events.trimester2.options[t2Choice];
       totalPoints += option.points;
-      budget += option.budget;
+      orçamento += option.orçamento;
       reputation += option.reputation;
       marketShare += option.market;
       teamCapacity += option.team;
@@ -88,31 +88,31 @@ const StartupSimulator = () => {
     if (t3Choice) {
       const option = events.trimester3.options[t3Choice];
       totalPoints += option.points;
-      budget += option.budget;
+      orçamento += option.orçamento;
       reputation += option.reputation;
       marketShare += option.market;
       teamCapacity += option.team;
     }
 
     // Bônus de recursos finais
-    const budgetBonus = Math.max(0, Math.floor((budget - 100) / 10) * 5);
+    const orçamentoBonus = Math.max(0, Math.floor((orçamento - 100) / 10) * 5);
     const marketBonus = Math.max(0, Math.floor((marketShare - 20) / 10) * 10);
     const reputationBonus = Math.max(0, Math.floor((reputation - 50) / 10) * 8);
     const teamBonus = Math.max(0, Math.floor((teamCapacity - 50) / 10) * 5);
 
-    const resourceBonus = budgetBonus + marketBonus + reputationBonus + teamBonus;
+    const resourceBonus = orçamentoBonus + marketBonus + reputationBonus + teamBonus;
 
     // Bônus de SWOT
     const swotBonus = swotScores[teamId] || 0;
 
     // Multiplicador de sobrevivente
-    const survivorMultiplier = budget >= 0 && reputation >= 0 && teamCapacity >= 0 ? 1.1 : 1.0;
+    const survivorMultiplier = orçamento >= 0 && reputation >= 0 && teamCapacity >= 0 && marketShare >= 0 ? 1.1 : 1.0;
 
     const finalScore = Math.round((totalPoints + resourceBonus + swotBonus) * survivorMultiplier);
 
     return {
       totalPoints,
-      budget: Math.round(budget),
+      orçamento: Math.round(orçamento),
       reputation: Math.round(reputation),
       marketShare: Math.round(marketShare),
       teamCapacity: Math.round(teamCapacity),
@@ -215,7 +215,7 @@ const StartupSimulator = () => {
                         <div>
                           <h3 className="text-xl font-bold text-white">{team.name}</h3>
                           <div className="flex gap-4 text-sm text-purple-200 mt-1">
-                            <span>💰 {team.stats.budget}</span>
+                            <span>💰 {team.stats.orçamento}</span>
                             <span>📊 {team.stats.marketShare}%</span>
                             <span>⭐ {team.stats.reputation}</span>
                             <span>👥 {team.stats.teamCapacity}</span>
@@ -302,7 +302,7 @@ const StartupSimulator = () => {
                   {trimester1Choices[team.id] && (
                     <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
                       <div className="grid grid-cols-2 gap-2">
-                        <span>💰 Budget: {events.trimester1.options[trimester1Choices[team.id]].budget > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].budget}</span>
+                        <span>💰 Orçamento: {events.trimester1.options[trimester1Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].orçamento}</span>
                         <span>⭐ Reputação: {events.trimester1.options[trimester1Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].reputation}</span>
                         <span>📊 Mercado: {events.trimester1.options[trimester1Choices[team.id]].market > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].market}%</span>
                         <span>👥 Equipe: {events.trimester1.options[trimester1Choices[team.id]].team > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].team}</span>
@@ -347,7 +347,7 @@ const StartupSimulator = () => {
                   {trimester2Choices[team.id] && (
                     <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
                       <div className="grid grid-cols-2 gap-2">
-                        <span>💰 Budget: {events.trimester2.options[trimester2Choices[team.id]].budget > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].budget}</span>
+                        <span>💰 Orçamento: {events.trimester2.options[trimester2Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].orçamento}</span>
                         <span>⭐ Reputação: {events.trimester2.options[trimester2Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].reputation}</span>
                         <span>📊 Mercado: {events.trimester2.options[trimester2Choices[team.id]].market > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].market}%</span>
                         <span>👥 Equipe: {events.trimester2.options[trimester2Choices[team.id]].team > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].team}</span>
@@ -392,7 +392,7 @@ const StartupSimulator = () => {
                   {trimester3Choices[team.id] && (
                     <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
                       <div className="grid grid-cols-2 gap-2">
-                        <span>💰 Budget: {events.trimester3.options[trimester3Choices[team.id]].budget > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].budget}</span>
+                        <span>💰 Orçamento: {events.trimester3.options[trimester3Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].orçamento}</span>
                         <span>⭐ Reputação: {events.trimester3.options[trimester3Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].reputation}</span>
                         <span>📊 Mercado: {events.trimester3.options[trimester3Choices[team.id]].market > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].market}%</span>
                         <span>👥 Equipe: {events.trimester3.options[trimester3Choices[team.id]].team > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].team}</span>
