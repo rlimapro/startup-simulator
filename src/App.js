@@ -1,4 +1,3 @@
-// src/App.js
 import React, { useState, useMemo } from 'react';
 import { 
   Trophy, 
@@ -9,7 +8,14 @@ import {
   RefreshCcw, // Ícone para Reset
   AlertTriangle, // Ícone para Perigo
   Eye, // NOVO: Ícone para visualizar pontos
-  EyeOff // NOVO: Ícone para ocultar pontos
+  EyeOff, // NOVO: Ícone para ocultar pontos
+  BarChart2, // Ícone para Dashboard
+  Rocket, // Ícone para Trimestre 1
+  Lightbulb, // Ícone para Trimestre 3
+  Star, // Ícone para Avaliação SWOT e Reputação
+  Wallet, // Ícone para Orçamento
+  TrendingUp, // Ícone para Participação de Mercado
+  CheckCircle
 } from 'lucide-react';
 
 const StartupSimulator = () => {
@@ -279,13 +285,13 @@ const StartupSimulator = () => {
                   : 'bg-purple-800/50 text-white hover:bg-purple-700/50'
               }`}
             >
-              {tab === 'teams' && '👥 Gerenciar Equipes'}
-              {tab === 'rules' && '📖 Regras'}
-              {tab === 'dashboard' && '📊 Dashboard'}
-              {tab === 'trimester1' && '🚀 Trimestre 1'}
-              {tab === 'trimester2' && '👥 Trimestre 2'}
-              {tab === 'trimester3' && '💡 Trimestre 3'}
-              {tab === 'swot' && '⭐ Avaliação SWOT'}
+              {tab === 'teams' && <><Users size={18} className="inline-block mr-2" /> Gerenciar Equipes</>}
+              {tab === 'rules' && <><FileText size={18} className="inline-block mr-2" /> Regras</>}
+              {tab === 'dashboard' && <><BarChart2 size={18} className="inline-block mr-2" /> Dashboard</>}
+              {tab === 'trimester1' && <><Rocket size={18} className="inline-block mr-2" /> Trimestre 1</>}
+              {tab === 'trimester2' && <><Users size={18} className="inline-block mr-2" /> Trimestre 2</>}
+              {tab === 'trimester3' && <><Lightbulb size={18} className="inline-block mr-2" /> Trimestre 3</>}
+              {tab === 'swot' && <><Star size={18} className="inline-block mr-2" /> Avaliação SWOT</>}
             </button>
           ))}
         </div>
@@ -466,7 +472,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Dashboard (Sem alteração) */}
+        {/* Dashboard (Recursos Iconizados) */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6">
             {/* Ranking */}
@@ -499,10 +505,10 @@ const StartupSimulator = () => {
                           <div>
                             <h3 className="text-xl font-bold text-white">{team.name}</h3>
                             <div className="flex flex-wrap gap-4 text-sm text-purple-200 mt-1">
-                              <span>💰 {team.stats.orçamento}</span>
-                              <span>📊 {team.stats.marketShare}%</span>
-                              <span>⭐ {team.stats.reputation}</span>
-                              <span>👥 {team.stats.teamCapacity}</span>
+                              <span><Wallet size={16} className="inline-block mr-1 text-green-400" /> {team.stats.orçamento}</span>
+                              <span><TrendingUp size={16} className="inline-block mr-1 text-blue-400" /> {team.stats.marketShare}%</span>
+                              <span><Star size={16} className="inline-block mr-1 text-yellow-400" /> {team.stats.reputation}</span>
+                              <span><Users size={16} className="inline-block mr-1 text-purple-400" /> {team.stats.teamCapacity}</span>
                             </div>
                           </div>
                         </div>
@@ -606,7 +612,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
                     {trimester1Choices[team.id] && showT1Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -618,10 +624,10 @@ const StartupSimulator = () => {
                         </div>
                         <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                          <span>💰 Orçamento: {events.trimester1.options[trimester1Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].orçamento}</span>
-                          <span>⭐ Reputação: {events.trimester1.options[trimester1Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].reputation}</span>
-                          <span>📊 Mercado: {events.trimester1.options[trimester1Choices[team.id]].market > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].market}%</span>
-                          <span>👥 Equipe: {events.trimester1.options[trimester1Choices[team.id]].team > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].team}</span>
+                          <span><Wallet size={16} className="inline-block mr-1 text-green-300" /> Orçamento: {events.trimester1.options[trimester1Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].orçamento}</span>
+                          <span><Star size={16} className="inline-block mr-1 text-yellow-300" /> Reputação: {events.trimester1.options[trimester1Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].reputation}</span>
+                          <span><TrendingUp size={16} className="inline-block mr-1 text-blue-300" /> Mercado: {events.trimester1.options[trimester1Choices[team.id]].market > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].market}%</span>
+                          <span><Users size={16} className="inline-block mr-1 text-purple-300" /> Equipe: {events.trimester1.options[trimester1Choices[team.id]].team > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].team}</span>
                         </div>
                       </div>
                     )}
@@ -681,7 +687,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
                     {trimester2Choices[team.id] && showT2Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -693,10 +699,10 @@ const StartupSimulator = () => {
                         </div>
                         <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                          <span>💰 Orçamento: {events.trimester2.options[trimester2Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].orçamento}</span>
-                          <span>⭐ Reputação: {events.trimester2.options[trimester2Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].reputation}</span>
-                          <span>📊 Mercado: {events.trimester2.options[trimester2Choices[team.id]].market > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].market}%</span>
-                          <span>👥 Equipe: {events.trimester2.options[trimester2Choices[team.id]].team > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].team}</span>
+                          <span><Wallet size={16} className="inline-block mr-1 text-green-300" /> Orçamento: {events.trimester2.options[trimester2Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].orçamento}</span>
+                          <span><Star size={16} className="inline-block mr-1 text-yellow-300" /> Reputação: {events.trimester2.options[trimester2Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].reputation}</span>
+                          <span><TrendingUp size={16} className="inline-block mr-1 text-blue-300" /> Mercado: {events.trimester2.options[trimester2Choices[team.id]].market > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].market}%</span>
+                          <span><Users size={16} className="inline-block mr-1 text-purple-300" /> Equipe: {events.trimester2.options[trimester2Choices[team.id]].team > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].team}</span>
                         </div>
                       </div>
                     )}
@@ -756,7 +762,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
                     {trimester3Choices[team.id] && showT3Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -768,10 +774,10 @@ const StartupSimulator = () => {
                         </div>
                         <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                          <span>💰 Orçamento: {events.trimester3.options[trimester3Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].orçamento}</span>
-                          <span>⭐ Reputação: {events.trimester3.options[trimester3Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].reputation}</span>
-                          <span>📊 Mercado: {events.trimester3.options[trimester3Choices[team.id]].market > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].market}%</span>
-                          <span>👥 Equipe: {events.trimester3.options[trimester3Choices[team.id]].team > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].team}</span>
+                          <span><Wallet size={16} className="inline-block mr-1 text-green-300" /> Orçamento: {events.trimester3.options[trimester3Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].orçamento}</span>
+                          <span><Star size={16} className="inline-block mr-1 text-yellow-300" /> Reputação: {events.trimester3.options[trimester3Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].reputation}</span>
+                          <span><TrendingUp size={16} className="inline-block mr-1 text-blue-300" /> Mercado: {events.trimester3.options[trimester3Choices[team.id]].market > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].market}%</span>
+                          <span><Users size={16} className="inline-block mr-1 text-purple-300" /> Equipe: {events.trimester3.options[trimester3Choices[team.id]].team > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].team}</span>
                         </div>
                       </div>
                     )}
@@ -782,20 +788,35 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Avaliação SWOT (Sem alteração) */}
+        {/* Avaliação SWOT (Ícone atualizado) */}
         {activeTab === 'swot' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-green-600 to-teal-600 rounded-2xl p-6 border border-white/20">
-              <h2 className="text-3xl font-bold text-white mb-2">⭐ Avaliação da Matriz SWOT</h2>
+              <h2 className="text-3xl font-bold text-white mb-2"><Star className="inline-block mr-2" /> Avaliação da Matriz SWOT</h2>
               <p className="text-green-100 text-lg">Avalie a qualidade do SWOT de cada grupo (0-40 pontos)</p>
               <div className="mt-4 bg-white/10 rounded-lg p-4 text-sm text-white">
                 <p className="font-semibold mb-2">Critérios de Avaliação:</p>
                 <ul className="space-y-1 text-green-100">
-                  <li>✅ Completude (preencheram todos os quadrantes?) - 10 pts</li>
-                  <li>✅ Relevância (análises fazem sentido?) - 10 pts</li>
-                  <li>✅ Evolução (atualizaram a cada trimestre?) - 10 pts</li>
-                  <li>✅ Apresentação (organização visual) - 5 pts</li>
-                  <li>✅ Insights estratégicos (conectaram SWOT com decisões?) - 5 pts</li>
+                  <li className="flex items-start">
+                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
+                    Completude (preencheram todos os quadrantes?) - 10 pts
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
+                    Relevância (análises fazem sentido?) - 10 pts
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
+                    Evolução (atualizaram a cada trimestre?) - 10 pts
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
+                    Apresentação (organização visual) - 5 pts
+                  </li>
+                  <li className="flex items-start">
+                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
+                    Insights estratégicos (conectaram SWOT com decisões?) - 5 pts
+                  </li>
                 </ul>
               </div>
             </div>
