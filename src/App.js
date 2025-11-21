@@ -1,3 +1,4 @@
+// src/App.js
 import React, { useState, useMemo } from 'react';
 import { 
   Trophy, 
@@ -6,7 +7,9 @@ import {
   Trash2, 
   FileText, // Ícone para Regras
   RefreshCcw, // Ícone para Reset
-  AlertTriangle // Ícone para Perigo
+  AlertTriangle, // Ícone para Perigo
+  Eye, // NOVO: Ícone para visualizar pontos
+  EyeOff // NOVO: Ícone para ocultar pontos
 } from 'lucide-react';
 
 const StartupSimulator = () => {
@@ -20,6 +23,11 @@ const StartupSimulator = () => {
   
   // A nova aba 'teams' é a primeira
   const [activeTab, setActiveTab] = useState('teams');
+
+  // NOVOS ESTADOS PARA CONTROLAR A VISIBILIDADE DAS CONSEQUÊNCIAS
+  const [showT1Points, setShowT1Points] = useState(false);
+  const [showT2Points, setShowT2Points] = useState(false);
+  const [showT3Points, setShowT3Points] = useState(false);
 
   // Estados para o formulário de nova equipe
   const [newTeamName, setNewTeamName] = useState('');
@@ -161,7 +169,7 @@ const StartupSimulator = () => {
     setSwotScores(prev => ({ ...prev, [teamId]: parseInt(score) || 0 }));
   };
 
-  // --- NOVAS FUNÇÕES ---
+  // --- FUNÇÕES DE MANIPULAÇÃO DE EQUIPES/RESET (SEM ALTERAÇÃO) ---
 
   // Adiciona uma nova equipe
   const handleAddTeam = (e) => {
@@ -229,10 +237,14 @@ const StartupSimulator = () => {
       setNewTeamName('');
       setNewTeamColor(availableColors[0]);
       setActiveTab('teams'); // Volta para a aba de gerenciamento
+      // Zera os estados de visibilidade
+      setShowT1Points(false);
+      setShowT2Points(false);
+      setShowT3Points(false);
     }
   };
 
-  // --- FIM DAS NOVAS FUNÇÕES ---
+  // --- FIM DAS FUNÇÕES DE MANIPULAÇÃO DE EQUIPES/RESET ---
 
 
   return (
@@ -278,7 +290,7 @@ const StartupSimulator = () => {
           ))}
         </div>
 
-        {/* --- ABA DE GERENCIAMENTO DE EQUIPES --- */}
+        {/* --- ABA DE GERENCIAMENTO DE EQUIPES --- (Sem alteração) */}
         {activeTab === 'teams' && (
           <div className="space-y-6">
             
@@ -369,7 +381,7 @@ const StartupSimulator = () => {
               </div>
             </div>
 
-            {/* --- NOVA ZONA DE PERIGO --- */}
+            {/* --- ZONA DE PERIGO --- */}
             <div className="bg-red-900/20 backdrop-blur-lg rounded-2xl p-6 border border-red-500/30">
               <h2 className="text-3xl font-bold text-red-400 mb-4 flex items-center gap-2">
                 <AlertTriangle className="text-red-400" />
@@ -389,7 +401,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* --- NOVA ABA DE REGRAS --- */}
+        {/* --- ABA DE REGRAS --- (Sem alteração) */}
         {activeTab === 'rules' && (
           <div className="space-y-6 text-purple-200">
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
@@ -454,7 +466,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Dashboard */}
+        {/* Dashboard (Sem alteração) */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6">
             {/* Ranking */}
@@ -464,10 +476,10 @@ const StartupSimulator = () => {
                 Ranking
               </h2>
               {teams.length === 0 ? (
-                 <p className="text-purple-200 text-center py-4">
-                   Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
-                 </p>
-              ) : (
+                  <p className="text-purple-200 text-center py-4">
+                    Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
+                  </p>
+                ) : (
                 <div className="space-y-3">
                   {rankings.map((team, index) => (
                     <div
@@ -545,19 +557,31 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Trimestre 1 */}
+        {/* --------------------------- Trimestre 1 (MODIFICADO) --------------------------- */}
         {activeTab === 'trimester1' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-6 border border-white/20">
-              <h2 className="text-3xl font-bold text-white mb-2">{events.trimester1.title}</h2>
-              <p className="text-blue-100 text-lg">{events.trimester1.description}</p>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h2 className="text-3xl font-bold text-white mb-2">{events.trimester1.title}</h2>
+                  <p className="text-blue-100 text-lg">{events.trimester1.description}</p>
+                </div>
+                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                <button
+                  onClick={() => setShowT1Points(!showT1Points)}
+                  className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  title={showT1Points ? "Ocultar Pontos" : "Exibir Pontos"}
+                >
+                  {showT1Points ? <EyeOff size={24} className="text-white" /> : <Eye size={24} className="text-white" />}
+                </button>
+              </div>
             </div>
 
             {teams.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-lg rounded-xl p-5 border border-white/20 text-center">
-                 <p className="text-purple-200 py-4">
-                   Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
-                 </p>
+                  <p className="text-purple-200 py-4">
+                    Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
+                  </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
@@ -574,15 +598,25 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
+                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester1.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
-                            {key} - {option.label} ({option.points > 0 ? '+' : ''}{option.points} pts)
+                            {key} - {option.label}
                           </option>
                         ))}
                       </select>
                     </div>
-                    {trimester1Choices[team.id] && (
-                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {trimester1Choices[team.id] && showT1Points && (
+                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
+                        <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
+                          <span className="font-semibold text-white">Pontuação Base:</span>
+                          <span className="font-bold text-lg text-yellow-300">
+                            {events.trimester1.options[trimester1Choices[team.id]].points > 0 ? '+' : ''}
+                            {events.trimester1.options[trimester1Choices[team.id]].points} pts
+                          </span>
+                        </div>
+                        <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                           <span>💰 Orçamento: {events.trimester1.options[trimester1Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].orçamento}</span>
                           <span>⭐ Reputação: {events.trimester1.options[trimester1Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester1.options[trimester1Choices[team.id]].reputation}</span>
@@ -598,19 +632,31 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Trimestre 2 */}
+        {/* --------------------------- Trimestre 2 (MODIFICADO) --------------------------- */}
         {activeTab === 'trimester2' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-6 border border-white/20">
-              <h2 className="text-3xl font-bold text-white mb-2">{events.trimester2.title}</h2>
-              <p className="text-purple-100 text-lg">{events.trimester2.description}</p>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h2 className="text-3xl font-bold text-white mb-2">{events.trimester2.title}</h2>
+                  <p className="text-purple-100 text-lg">{events.trimester2.description}</p>
+                </div>
+                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                <button
+                  onClick={() => setShowT2Points(!showT2Points)}
+                  className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  title={showT2Points ? "Ocultar Pontos" : "Exibir Pontos"}
+                >
+                  {showT2Points ? <EyeOff size={24} className="text-white" /> : <Eye size={24} className="text-white" />}
+                </button>
+              </div>
             </div>
 
             {teams.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-lg rounded-xl p-5 border border-white/20 text-center">
-                 <p className="text-purple-200 py-4">
-                   Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
-                 </p>
+                  <p className="text-purple-200 py-4">
+                    Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
+                  </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
@@ -627,15 +673,25 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
+                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester2.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
-                            {key} - {option.label} ({option.points > 0 ? '+' : ''}{option.points} pts)
+                            {key} - {option.label}
                           </option>
                         ))}
                       </select>
                     </div>
-                    {trimester2Choices[team.id] && (
-                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {trimester2Choices[team.id] && showT2Points && (
+                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
+                        <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
+                          <span className="font-semibold text-white">Pontuação Base:</span>
+                          <span className="font-bold text-lg text-yellow-300">
+                            {events.trimester2.options[trimester2Choices[team.id]].points > 0 ? '+' : ''}
+                            {events.trimester2.options[trimester2Choices[team.id]].points} pts
+                          </span>
+                        </div>
+                        <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                           <span>💰 Orçamento: {events.trimester2.options[trimester2Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].orçamento}</span>
                           <span>⭐ Reputação: {events.trimester2.options[trimester2Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester2.options[trimester2Choices[team.id]].reputation}</span>
@@ -651,19 +707,31 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Trimestre 3 */}
+        {/* --------------------------- Trimestre 3 (MODIFICADO) --------------------------- */}
         {activeTab === 'trimester3' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl p-6 border border-white/20">
-              <h2 className="text-3xl font-bold text-white mb-2">{events.trimester3.title}</h2>
-              <p className="text-orange-100 text-lg">{events.trimester3.description}</p>
+              <div className="flex justify-between items-start">
+                <div>
+                  <h2 className="text-3xl font-bold text-white mb-2">{events.trimester3.title}</h2>
+                  <p className="text-orange-100 text-lg">{events.trimester3.description}</p>
+                </div>
+                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                <button
+                  onClick={() => setShowT3Points(!showT3Points)}
+                  className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+                  title={showT3Points ? "Ocultar Pontos" : "Exibir Pontos"}
+                >
+                  {showT3Points ? <EyeOff size={24} className="text-white" /> : <Eye size={24} className="text-white" />}
+                </button>
+              </div>
             </div>
 
             {teams.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-lg rounded-xl p-5 border border-white/20 text-center">
-                 <p className="text-purple-200 py-4">
-                   Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
-                 </p>
+                  <p className="text-purple-200 py-4">
+                    Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
+                  </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-4">
@@ -680,15 +748,25 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
+                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester3.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
-                            {key} - {option.label} ({option.points > 0 ? '+' : ''}{option.points} pts)
+                            {key} - {option.label}
                           </option>
                         ))}
                       </select>
                     </div>
-                    {trimester3Choices[team.id] && (
-                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200">
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
+                    {trimester3Choices[team.id] && showT3Points && (
+                      <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
+                        <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
+                          <span className="font-semibold text-white">Pontuação Base:</span>
+                          <span className="font-bold text-lg text-yellow-300">
+                            {events.trimester3.options[trimester3Choices[team.id]].points > 0 ? '+' : ''}
+                            {events.trimester3.options[trimester3Choices[team.id]].points} pts
+                          </span>
+                        </div>
+                        <p className="font-semibold text-purple-100 mb-2">Efeitos nos Recursos:</p>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                           <span>💰 Orçamento: {events.trimester3.options[trimester3Choices[team.id]].orçamento > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].orçamento}</span>
                           <span>⭐ Reputação: {events.trimester3.options[trimester3Choices[team.id]].reputation > 0 ? '+' : ''}{events.trimester3.options[trimester3Choices[team.id]].reputation}</span>
@@ -704,7 +782,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Avaliação SWOT */}
+        {/* Avaliação SWOT (Sem alteração) */}
         {activeTab === 'swot' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-green-600 to-teal-600 rounded-2xl p-6 border border-white/20">
@@ -724,9 +802,9 @@ const StartupSimulator = () => {
 
             {teams.length === 0 ? (
               <div className="bg-white/10 backdrop-blur-lg rounded-xl p-5 border border-white/20 text-center">
-                 <p className="text-purple-200 py-4">
-                   Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
-                 </p>
+                  <p className="text-purple-200 py-4">
+                    Nenhuma equipe criada. Adicione equipes na aba "Gerenciar Equipes".
+                  </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
