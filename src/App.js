@@ -241,7 +241,7 @@ const StartupSimulator = () => {
         <div className="flex justify-between items-start mb-8">
           <div></div> 
           <div className="text-right">
-            <p className="text-sm text-purple-300 italic">made by <a href="http://github.com/rlimapro" target="_blank" rel="noopener noreferrer">Rian Lima</a></p>
+            <p className="text-sm text-purple-300 italic">developed by <a href="http://github.com/rlimapro" target="_blank" rel="noopener noreferrer">Rian Lima</a></p>
           </div>
         </div>
 
