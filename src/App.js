@@ -4,22 +4,21 @@ import {
   Users, 
   UserPlus, 
   Trash2, 
-  FileText, // Ícone para Regras
-  RefreshCcw, // Ícone para Reset
-  AlertTriangle, // Ícone para Perigo
-  Eye, // NOVO: Ícone para visualizar pontos
-  EyeOff, // NOVO: Ícone para ocultar pontos
-  BarChart2, // Ícone para Dashboard
-  Rocket, // Ícone para Trimestre 1
-  Lightbulb, // Ícone para Trimestre 3
-  Star, // Ícone para Avaliação SWOT e Reputação
-  Wallet, // Ícone para Orçamento
-  TrendingUp, // Ícone para Participação de Mercado
+  FileText, 
+  RefreshCcw, 
+  AlertTriangle, 
+  Eye, 
+  EyeOff, 
+  BarChart2, 
+  Rocket, 
+  Lightbulb, 
+  Star, 
+  Wallet,
+  TrendingUp, 
   CheckCircle
 } from 'lucide-react';
 
 const StartupSimulator = () => {
-  // A lista de equipes agora começa vazia e é gerenciada pelo setTeams
   const [teams, setTeams] = useState([]);
   
   const [trimester1Choices, setTrimester1Choices] = useState({});
@@ -27,15 +26,12 @@ const StartupSimulator = () => {
   const [trimester3Choices, setTrimester3Choices] = useState({});
   const [swotScores, setSwotScores] = useState({});
   
-  // A nova aba 'teams' é a primeira
   const [activeTab, setActiveTab] = useState('teams');
 
-  // NOVOS ESTADOS PARA CONTROLAR A VISIBILIDADE DAS CONSEQUÊNCIAS
   const [showT1Points, setShowT1Points] = useState(false);
   const [showT2Points, setShowT2Points] = useState(false);
   const [showT3Points, setShowT3Points] = useState(false);
 
-  // Estados para o formulário de nova equipe
   const [newTeamName, setNewTeamName] = useState('');
   const availableColors = [
     'bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 
@@ -44,44 +40,40 @@ const StartupSimulator = () => {
   ];
   const [newTeamColor, setNewTeamColor] = useState(availableColors[0]);
 
-  // Configuração dos eventos e pontuações (sem alteração)
   const events = {
     trimester1: {
       title: "T1 - Boom de Investimentos",
-      description: "O mercado de tecnologia educacional está aquecido. Investidores estão injetando capital em startups do setor, mas a concorrência também cresceu 40%!",
+      description: "O mercado de tecnologia educacional está aquecido. Investidores injetam capital, mas a concorrência cresceu 40%. É hora de definir como ganhar espaço.",
       options: {
-        A: { label: "Buscar investimento agressivo", points: 15, orçamento: 60, reputation: -10, market: 0, team: 0 },
-        B: { label: "Crescimento orgânico", points: 30, orçamento: -30, reputation: 5, market: 20, team: 0 },
-        C: { label: "Investir em tecnologia defensiva", points: 20, orçamento: -40, reputation: 30, market: 0, team: 0 },
-        D: { label: "Formar parceria estratégica", points: 25, orçamento: -20, reputation: 15, market: 10, team: 0 },
-        E: { label: "Não fazer nada", points: -40, orçamento: 0, reputation: -15, market: -10, team: 0 }
+        A: { label: "Crescimento Orgânico Sustentável", points: 30, orçamento: -20, reputation: 10, market: 15, team: 5 }, 
+        B: { label: "Venda de Equity (Investimento Agressivo)", points: 10, orçamento: 80, reputation: -10, market: 5, team: 0 }, 
+        C: { label: "Parceria com Grande Player", points: 20, orçamento: -5, reputation: 5, market: 10, team: 0 }, 
+        D: { label: "Manter operação atual (Não reagir)", points: -40, orçamento: 0, reputation: -15, market: -20, team: -5 } 
       }
     },
     trimester2: {
       title: "T2 - Crise de Talentos",
-      description: "Grandes empresas de tecnologia estão recrutando profissionais com salários 50% maiores. Sua equipe está desmotivada e a produtividade caiu 20%.",
+      description: "Headhunters oferecem salários 50% maiores. Sua equipe está desmotivada e a produtividade caiu. Você precisa reter talentos sem quebrar o caixa.",
       options: {
-        A: { label: "Aumentar salários da equipe", points: 10, orçamento: -50, reputation: 10, market: 0, team: 0 },
-        B: { label: "Oferecer equity e flexibilidade", points: 30, orçamento: -20, reputation: 15, market: 0, team: 0 },
-        C: { label: "Recrutar estagiários", points: 15, orçamento: -10, reputation: 0, market: 0, team: -20 },
-        D: { label: "Automatizar processos", points: 20, orçamento: -40, reputation: 0, market: 0, team: 10 },
-        E: { label: "Ignorar o problema", points: -40, orçamento: 0, reputation: -20, market: 0, team: -30 }
+        A: { label: "Cobrir ofertas (Aumento Salarial)", points: 15, orçamento: -60, reputation: 10, market: 0, team: 10 }, 
+        B: { label: "Oferecer Equity e Cultura Flexível", points: 30, orçamento: -10, reputation: 15, market: 0, team: 15 }, 
+        C: { label: "Contratar Juniores (Reposição barata)", points: 5, orçamento: -15, reputation: -10, market: 0, team: -10 }, 
+        D: { label: "Ignorar (O mercado vai esfriar)", points: -40, orçamento: 0, reputation: -30, market: -5, team: -35 } 
       }
     },
     trimester3: {
-      title: "T3 - Disrupção do Mercado",
-      description: "Um concorrente lançou uma tecnologia inovadora baseada em IA. Clientes estão exigindo modernização imediata da plataforma!",
+      title: "T3 - A Revolução da IA Generativa",
+      description: "Concorrentes lançaram tutores 100% autônomos baseados em IA. O mercado está em pânico exigindo o mesmo. A pressão por velocidade é imensa, mas há rumores sobre problemas de privacidade de dados.",
       options: {
-        A: { label: "Pivô completo do produto", points: 25, orçamento: -60, reputation: 20, market: 25, team: -15 },
-        B: { label: "Melhorias incrementais rápidas", points: 30, orçamento: -35, reputation: 10, market: 15, team: 0 },
-        C: { label: "Focar em nicho específico", points: 20, orçamento: -25, reputation: 15, market: -5, team: 0 },
-        D: { label: "Campanha de marketing agressiva", points: 10, orçamento: -45, reputation: -5, market: 20, team: 0 },
-        E: { label: "Manter curso atual", points: -30, orçamento: 0, reputation: -25, market: -20, team: 0 }
+        A: { label: "Integração Total via API de Terceiros (Velocidade Máxima)", points: 15, orçamento: -50, reputation: -15, market: 30, team: -5 }, 
+        B: { label: "Desenvolvimento Proprietário (Soberania Tecnológica)", points: 20, orçamento: -95, reputation: 25, market: 15, team: -25 }, 
+        C: { label: "Modelo Híbrido: Curadoria Humana + IA Assistiva", points: 30, orçamento: -30, reputation: 15, market: 10, team: 10 }, 
+        D: { label: "Aguardar regulação do setor (Cautela Extrema)", points: -20, orçamento: 0, reputation: 5, market: -25, team: -10 } 
       }
     }
   };
 
-  // Cálculo de recursos e pontuação (sem alteração)
+  // Cálculo de recursos e pontuação 
   const calculateTeamStats = (teamId) => {
     const t1Choice = trimester1Choices[teamId];
     const t2Choice = trimester2Choices[teamId];
@@ -149,7 +141,6 @@ const StartupSimulator = () => {
     };
   };
 
-  // O ranking agora depende do 'teams' dinâmico
   const rankings = useMemo(() => {
     return teams
       .map(team => ({
@@ -157,10 +148,9 @@ const StartupSimulator = () => {
         stats: calculateTeamStats(team.id)
       }))
       .sort((a, b) => b.stats.finalScore - a.stats.finalScore);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [teams, trimester1Choices, trimester2Choices, trimester3Choices, swotScores]);
 
-  // Funções de manipulação de escolhas (sem alteração)
+  // Funções de manipulação de escolhas
   const handleChoiceChange = (trimester, teamId, choice) => {
     if (trimester === 1) {
       setTrimester1Choices(prev => ({ ...prev, [teamId]: choice }));
@@ -175,40 +165,34 @@ const StartupSimulator = () => {
     setSwotScores(prev => ({ ...prev, [teamId]: parseInt(score) || 0 }));
   };
 
-  // --- FUNÇÕES DE MANIPULAÇÃO DE EQUIPES/RESET (SEM ALTERAÇÃO) ---
+  // --- FUNÇÕES DE MANIPULAÇÃO DE EQUIPES/RESET  ---
 
   // Adiciona uma nova equipe
   const handleAddTeam = (e) => {
     e.preventDefault();
     if (newTeamName.trim() === '') {
-      // Substituído alert por console.warn ou uma UI de notificação (mantendo simples por enquanto)
       console.warn("Por favor, insira um nome para a equipe.");
       return;
     }
 
     const newTeam = {
-      id: crypto.randomUUID(), // Gera um ID único
+      id: crypto.randomUUID(), 
       name: newTeamName.trim(),
       color: newTeamColor
     };
 
     setTeams(prevTeams => [...prevTeams, newTeam]);
 
-    // Limpa o formulário
     setNewTeamName('');
     setNewTeamColor(availableColors[0]);
   };
 
-  // Remove uma equipe
   const handleRemoveTeam = (idToRemove) => {
     const teamToRemove = teams.find(t => t.id === idToRemove);
-    // Usando window.confirm, mas idealmente seria um modal customizado
     if (window.confirm(`Tem certeza que deseja remover a equipe "${teamToRemove?.name}"? Toda a pontuação será perdida.`)) {
       
-      // Remove a equipe da lista principal
       setTeams(prev => prev.filter(team => team.id !== idToRemove));
 
-      // Limpa os dados de pontuação e escolhas dessa equipe
       setTrimester1Choices(prev => {
         const newState = { ...prev };
         delete newState[idToRemove];
@@ -232,7 +216,6 @@ const StartupSimulator = () => {
     }
   };
 
-  // Reseta o jogo inteiro
   const handleResetGame = () => {
     if (window.confirm("Tem certeza que deseja resetar o jogo? TODAS as equipes e pontuações serão permanentemente apagadas.")) {
       setTeams([]);
@@ -242,8 +225,7 @@ const StartupSimulator = () => {
       setSwotScores({});
       setNewTeamName('');
       setNewTeamColor(availableColors[0]);
-      setActiveTab('teams'); // Volta para a aba de gerenciamento
-      // Zera os estados de visibilidade
+      setActiveTab('teams'); 
       setShowT1Points(false);
       setShowT2Points(false);
       setShowT3Points(false);
@@ -252,13 +234,12 @@ const StartupSimulator = () => {
 
   // --- FIM DAS FUNÇÕES DE MANIPULAÇÃO DE EQUIPES/RESET ---
 
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-4 text-white">
       <div className="max-w-7xl mx-auto">
 
         <div className="flex justify-between items-start mb-8">
-          <div></div> {/* espaço vazio para alinhar */}
+          <div></div> 
           <div className="text-right">
             <p className="text-sm text-purple-300 italic">made by <a href="http://github.com/rlimapro" target="_blank" rel="noopener noreferrer">Rian Lima</a></p>
           </div>
@@ -273,7 +254,7 @@ const StartupSimulator = () => {
           <p className="text-purple-200 text-lg">Gestão de Incertezas - Domínio PMBoK - Método SWOT</p>
         </div>
 
-        {/* Tabs - Adicionada a nova aba 'rules' */}
+        {/* Tabs */}
         <div className="flex gap-2 mb-6 overflow-x-auto">
           {['teams', 'rules', 'dashboard', 'trimester1', 'trimester2', 'trimester3', 'swot'].map(tab => (
             <button
@@ -296,7 +277,7 @@ const StartupSimulator = () => {
           ))}
         </div>
 
-        {/* --- ABA DE GERENCIAMENTO DE EQUIPES --- (Sem alteração) */}
+        {/* --- ABA DE GERENCIAMENTO DE EQUIPES ---  */}
         {activeTab === 'teams' && (
           <div className="space-y-6">
             
@@ -407,7 +388,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* --- ABA DE REGRAS --- (Sem alteração) */}
+        {/* --- ABA DE REGRAS ---  */}
         {activeTab === 'rules' && (
           <div className="space-y-6 text-purple-200">
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 border border-white/20">
@@ -472,7 +453,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Dashboard (Recursos Iconizados) */}
+        {/* Dashboard */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6">
             {/* Ranking */}
@@ -563,7 +544,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* --------------------------- Trimestre 1 (MODIFICADO) --------------------------- */}
+        {/* --------------------------- Trimestre 1 --------------------------- */}
         {activeTab === 'trimester1' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-6 border border-white/20">
@@ -572,7 +553,7 @@ const StartupSimulator = () => {
                   <h2 className="text-3xl font-bold text-white mb-2">{events.trimester1.title}</h2>
                   <p className="text-blue-100 text-lg">{events.trimester1.description}</p>
                 </div>
-                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                {/* BOTÃO DE EXIBIR/OCULTAR PONTOS */}
                 <button
                   onClick={() => setShowT1Points(!showT1Points)}
                   className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
@@ -604,7 +585,6 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
-                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester1.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
                             {key} - {option.label}
@@ -612,7 +592,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
                     {trimester1Choices[team.id] && showT1Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -638,7 +618,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* --------------------------- Trimestre 2 (MODIFICADO) --------------------------- */}
+        {/* --------------------------- Trimestre 2 --------------------------- */}
         {activeTab === 'trimester2' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-6 border border-white/20">
@@ -647,7 +627,7 @@ const StartupSimulator = () => {
                   <h2 className="text-3xl font-bold text-white mb-2">{events.trimester2.title}</h2>
                   <p className="text-purple-100 text-lg">{events.trimester2.description}</p>
                 </div>
-                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                {/* BOTÃO DE EXIBIR/OCULTAR PONTOS */}
                 <button
                   onClick={() => setShowT2Points(!showT2Points)}
                   className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
@@ -679,7 +659,6 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
-                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester2.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
                             {key} - {option.label}
@@ -687,7 +666,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
                     {trimester2Choices[team.id] && showT2Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -713,7 +692,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* --------------------------- Trimestre 3 (MODIFICADO) --------------------------- */}
+        {/* --------------------------- Trimestre 3 --------------------------- */}
         {activeTab === 'trimester3' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-orange-600 to-red-600 rounded-2xl p-6 border border-white/20">
@@ -722,7 +701,7 @@ const StartupSimulator = () => {
                   <h2 className="text-3xl font-bold text-white mb-2">{events.trimester3.title}</h2>
                   <p className="text-orange-100 text-lg">{events.trimester3.description}</p>
                 </div>
-                {/* NOVO BOTÃO DE EXIBIR/OCULTAR PONTOS */}
+                {/* BOTÃO DE EXIBIR/OCULTAR PONTOS */}
                 <button
                   onClick={() => setShowT3Points(!showT3Points)}
                   className="p-2 ml-4 rounded-full bg-white/20 hover:bg-white/30 transition-colors"
@@ -754,7 +733,6 @@ const StartupSimulator = () => {
                         className="bg-white/20 text-white px-4 py-2 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-purple-500 w-full sm:w-auto"
                       >
                         <option value="">Selecione...</option>
-                        {/* OPÇÕES AGORA SÓ MOSTRAM O LABEL, SEM PONTOS */}
                         {Object.entries(events.trimester3.options).map(([key, option]) => (
                           <option key={key} value={key} className="bg-slate-800">
                             {key} - {option.label}
@@ -762,7 +740,7 @@ const StartupSimulator = () => {
                         ))}
                       </select>
                     </div>
-                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS (ATUALIZADO) */}
+                    {/* EXIBIÇÃO CONDICIONAL DA PONTUAÇÃO E EFEITOS */}
                     {trimester3Choices[team.id] && showT3Points && (
                       <div className="bg-white/5 rounded-lg p-3 text-sm text-purple-200 mt-4">
                         <div className="flex justify-between mb-2 pb-2 border-b border-white/10">
@@ -788,7 +766,7 @@ const StartupSimulator = () => {
           </div>
         )}
 
-        {/* Avaliação SWOT (Ícone atualizado) */}
+        {/* Avaliação SWOT */}
         {activeTab === 'swot' && (
           <div className="space-y-6">
             <div className="bg-gradient-to-r from-green-600 to-teal-600 rounded-2xl p-6 border border-white/20">
@@ -803,7 +781,7 @@ const StartupSimulator = () => {
                   </li>
                   <li className="flex items-start">
                     <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
-                    Relevância (análises fazem sentido?) - 10 pts
+                    Relevância (análises fazem sentido?) - 15 pts
                   </li>
                   <li className="flex items-start">
                     <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
@@ -812,10 +790,6 @@ const StartupSimulator = () => {
                   <li className="flex items-start">
                     <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
                     Apresentação (organização visual) - 5 pts
-                  </li>
-                  <li className="flex items-start">
-                    <CheckCircle size={16} className="mr-2 mt-1 text-green-300 flex-shrink-0" />
-                    Insights estratégicos (conectaram SWOT com decisões?) - 5 pts
                   </li>
                 </ul>
               </div>
